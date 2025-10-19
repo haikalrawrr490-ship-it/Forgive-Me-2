@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgive Me</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe4f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            border: 2px solid #ffb3d9;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #ff69b4;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #ff85c0;
+            letter-spacing: 1px;
+        }
+
+        .letter-content {
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 30px 0;
+            color: #555;
+            font-style: italic;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-family: 'Georgia', serif;
+            font-size: 20px;
+            color: #ff69b4;
+        }
+
+        .heart-btn {
+            margin-top: 40px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff85c0 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .heart-btn:hover {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .heart-count {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #ff85c0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: fixed;
+            color: #ff69b4;
+            font-size: 24px;
+            opacity: 0;
+            animation: float 3s ease-in forwards;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-500px) translateX(var(--tx));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>i'm sorry, i love you,</h1>
+            <p>a letter from the qira</p>
+        </div>
+
+        <div class="letter-content">
+            <p>Pencet ya tombol hati kecil itu, okey?</p>
+            <p>Maafkan aku sayang, aku mencintaimu. Aku sadar udah bikin kamu ngerasa sendiri padahal aku ada. Aku gak mau jadi orang yang kamu sayang tapi malah bikin kamu capek.</p>
+            <p>Mungkin ini balasan kamu ke aku, karena aku marahin kamu sebelumnya. Harusnya aku ngerti kalo kamu bilang tidak, pasti ada maksud dan alasannya. Bukannya mengalah, malahan akunya yang egois sendiri. Akibatnya kamu merasa dirugikan sama aku, dan pasti kamu capek sama sifat aku.</p>
+            <p>Kamu adalah segalanya bagiku. Karena kamu, aku jadi selalu siap dan berusaha untuk setiap kegiatan yang kulakukan dan juga aku selalu bersemangat sampai kapanpun itu. Terima kasih ya sayang sudah selalu sabar sama aku.</p>
+        </div>
+
+        <div class="signature">
+            Dengan cinta yang tulus,<br>
+            Semoga kita selalu baik-baik saja<span style="color: #ff69b4;">❤</span>
+        </div>
+
+        <button class="heart-btn" onclick="addHeart()">💗 Pencet tombol cepet-cepet ya</button>
+        <div class="heart-count">
+            Hati yang Kekumpul: <span id="heartCount">0</span>
+        </div>
+    </div>
+
+<script>
+        let heartCount = 0;
+
+        function addHeart() {
+            heartCount++;
+            document.getElementById('heartCount').textContent = heartCount;
+
+            // Create floating heart
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            
+            const x = Math.random() * window.innerWidth;
+            const y = window.innerHeight;
+            const tx = (Math.random() - 0.5) * 200;
+            
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.setProperty('--tx', tx + 'px');
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+
+            // Button animation
+            const btn = event.target;
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
